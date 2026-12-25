@@ -44,12 +44,12 @@ def test_replication():
         time.sleep(2)
         r = requests.get(f'{NODE2}/files/{cid}', timeout=60)
         assert r.status_code == 200
-        assert r.content == original  # байт в байт
+        assert r.content == original
     finally:
         compose('start', 'node1')
         wait_up(NODE1)
 
-    # заодно проверяем, что данные пережили перезапуск контейнера
+    # проверяем, что данные пережили перезапуск контейнера
     compose('restart', 'node1')
     wait_up(NODE1)
     r = requests.get(f'{NODE1}/files/{cid}', timeout=60)

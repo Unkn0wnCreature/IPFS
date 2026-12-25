@@ -38,7 +38,6 @@ def test_missing_block():
 
 
 def test_manifest_cid_stable():
-    # порядок ключей в dict не должен влиять на cid
     m, _ = make(b'hello')
     m2 = dict(reversed(list(m.items())))
     assert get_manifest_cid(m) == get_manifest_cid(m2)

@@ -10,12 +10,11 @@ MANIFESTS_DIR = os.path.join(DATA_DIR, 'manifests')
 
 
 def get_cid(data):
-    # в настоящем IPFS там multihash и куча всего, у нас просто sha256
     return hashlib.sha256(data).hexdigest()
 
 
 def split_file(data, chunk_size=CHUNK_SIZE):
-    # последний кусок может быть короче, пустой файл -> пустой список
+    # последний кусок может быть короче
     return [data[i:i + chunk_size] for i in range(0, len(data), chunk_size)]
 
 
@@ -31,7 +30,6 @@ def build_manifest(chunks, filename, content_type, chunk_size=CHUNK_SIZE):
 
 def manifest_bytes(manifest):
     # ключи сортируем, иначе один и тот же манифест будет сериализоваться
-    # по-разному и cid начнёт прыгать
     return json.dumps(manifest, sort_keys=True, ensure_ascii=False).encode('utf-8')
 
 
@@ -60,7 +58,6 @@ def save_block(cid, data):
 
 
 def load_block(cid):
-    # cid прилетает из url, проверяем что это хэш, а не путь вида ../../etc/passwd
     if not re.fullmatch(r'[0-9a-f]{64}', cid):
         return None
     path = os.path.join(BLOCKS_DIR, cid)

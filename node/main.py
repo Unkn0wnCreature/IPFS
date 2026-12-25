@@ -24,7 +24,7 @@ def upload_file(file: UploadFile = File(...)):
     blocks = {}
     for chunk in chunks:
         cid = ipfs.get_cid(chunk)
-        ipfs.save_block(cid, chunk)  # одинаковые куски перезапишут сами себя, и ладно
+        ipfs.save_block(cid, chunk)  # одинаковые куски перезапишут сами себя
         blocks[cid] = chunk
 
     manifest = ipfs.build_manifest(chunks, file.filename or 'file.bin',
@@ -61,7 +61,7 @@ def get_block(cid: str):
     return Response(content=get_block_or_404(cid), media_type='application/octet-stream')
 
 
-# ручки ниже нужны только для репликации между нодами
+# для репликации между нодами
 
 @app.put('/blocks/{cid}')
 async def put_block(cid: str, request: Request):
@@ -81,8 +81,7 @@ def put_manifest(cid: str, manifest: dict = Body(...)):
 
 
 def push_to_peer(cid, manifest, blocks):
-    # отправляем копию напарнику сразу при загрузке. если он лежит - не страшно,
-    # при скачивании он сам подтянет недостающие блоки (см. get_block_or_404)
+    # отправляем копию напарнику сразу при загрузке.
     if not PEER:
         return False
     try:
